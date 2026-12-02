@@ -1,0 +1,270 @@
+/* The audit voucher: a numbered, engraved coupon with a working form */
+
+.voucher {
+  position: relative;
+  background: var(--paper-white);
+  color: var(--ink);
+  padding: calc(clamp(1.25rem, 2.4vw, 2rem) + 6px) clamp(1.25rem, 2.4vw, 2rem);
+  border: 1px solid var(--violet);
+  outline: 1px solid var(--violet-line);
+  outline-offset: 5px;
+  box-shadow: 0 30px 60px -36px rgb(46 0 68 / 0.45);
+}
+
+/* Perforation along the top edge */
+.voucher::before {
+  content: "";
+  position: absolute;
+  inset: -1px 18px auto;
+  height: 0;
+  border-top: 2px dotted var(--violet-line);
+  transform: translateY(-9px);
+}
+
+.voucher__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.voucher__head .serial {
+  flex: none;
+  padding-top: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.voucher__title {
+  font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem);
+  color: var(--violet);
+  line-height: 1.05;
+}
+
+.voucher__desc {
+  margin-top: 0.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--violet-hair);
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.voucher__form {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+}
+
+.voucher__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.field label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.field__opt {
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.65rem 0.8rem;
+  font-size: 1rem;
+  background: var(--paper);
+  border: 1px solid var(--violet-line);
+  border-radius: 2px;
+  color: var(--ink);
+  caret-color: var(--serial);
+  transition:
+    border-color 160ms var(--ease-out),
+    background-color 160ms var(--ease-out);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+.field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%234b006e' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  padding-right: 2.2rem;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #7b6c85;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: var(--violet);
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: none;
+  border-color: var(--violet);
+  background: var(--paper-white);
+  box-shadow: 0 0 0 3px rgb(75 0 110 / 0.14);
+}
+
+.field input:user-invalid,
+.field textarea:user-invalid {
+  border-color: var(--serial);
+}
+
+/* Consent */
+.consent {
+  position: relative;
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 0.7rem;
+  align-items: start;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.consent input {
+  position: absolute;
+  opacity: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.consent__box {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--violet);
+  border-radius: 2px;
+  color: transparent;
+  background: var(--paper);
+  transition: background-color 160ms var(--ease-out);
+}
+
+.consent input:checked + .consent__box {
+  background: var(--violet);
+  color: var(--on-violet);
+}
+
+.consent input:focus-visible + .consent__box {
+  outline: 2px solid var(--serial);
+  outline-offset: 2px;
+}
+
+.voucher__submit {
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+.voucher__error {
+  font-size: 0.875rem;
+  color: var(--serial);
+}
+
+/* Reserved state: the stamp lands on the voucher */
+.voucher__done {
+  position: relative;
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+  padding: 1.25rem 0 0.25rem;
+}
+
+.voucher__done p {
+  max-width: 34ch;
+  color: var(--ink);
+}
+
+.voucher__done .link-arrow {
+  justify-self: start;
+}
+
+.voucher__stamp {
+  justify-self: start;
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--serial);
+  padding: 0.3rem 1rem;
+  border: 3px double var(--serial);
+  transform: rotate(-6deg);
+  animation: stamp-land 420ms var(--ease-out) both;
+}
+
+@keyframes stamp-land {
+  from {
+    opacity: 0;
+    transform: rotate(-6deg) scale(1.6);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-6deg) scale(1);
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voucher__stamp {
+    animation: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .voucher__row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Microtext border strips along the top and bottom edges */
+.voucher__micro {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+}
+.voucher__micro--top {
+  top: 7px;
+}
+.voucher__micro--bottom {
+  bottom: 7px;
+}
+
+/* Gold seal: bottom right, under the submit */
+.voucher__seal {
+  position: absolute;
+  right: 14px;
+  bottom: 18px;
+  width: 52px;
+  height: 52px;
+  pointer-events: none;
+}
+
+.voucher__form,
+.voucher__done {
+  padding-bottom: 2.75rem;
+}

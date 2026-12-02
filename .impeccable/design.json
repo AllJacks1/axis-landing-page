@@ -1,0 +1,495 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T12:00:00Z",
+  "title": "Design System: Axis Marketing Solutions",
+  "extensions": {
+    "colorMeta": {
+      "violet": {
+        "role": "primary",
+        "displayName": "Intaglio Violet",
+        "canonical": "#4b006e",
+        "tonalRamp": [
+          "#1f002e",
+          "#2e0044",
+          "#4b006e",
+          "#6a2a8c",
+          "#8a55a8",
+          "#ab82c2",
+          "#cdb3dc",
+          "#ece0f3"
+        ]
+      },
+      "violet-deep": {
+        "role": "primary",
+        "displayName": "Deep Intaglio Violet",
+        "canonical": "#2e0044",
+        "tonalRamp": [
+          "#14001e",
+          "#2e0044",
+          "#4b006e",
+          "#6a2a8c",
+          "#8a55a8",
+          "#ab82c2",
+          "#cdb3dc",
+          "#ece0f3"
+        ]
+      },
+      "violet-line": {
+        "role": "primary",
+        "displayName": "Engraved Line",
+        "canonical": "rgb(75 0 110 / 0.22)"
+      },
+      "violet-hair": {
+        "role": "primary",
+        "displayName": "Hairline",
+        "canonical": "rgb(75 0 110 / 0.14)"
+      },
+      "serial": {
+        "role": "secondary",
+        "displayName": "Serial Red",
+        "canonical": "#c8102e",
+        "tonalRamp": [
+          "#4a0611",
+          "#7a0b1d",
+          "#c8102e",
+          "#dc3a52",
+          "#e76b7d",
+          "#f09ca8",
+          "#f7ccd3",
+          "#fcebee"
+        ]
+      },
+      "gold": {
+        "role": "tertiary",
+        "displayName": "Aged Gold",
+        "canonical": "#8a6d2b",
+        "tonalRamp": [
+          "#2e2410",
+          "#4d3d1a",
+          "#8a6d2b",
+          "#a38748",
+          "#bba46f",
+          "#d2c299",
+          "#e7dec5",
+          "#f6f2e7"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Intaglio Ink",
+        "canonical": "#1c0a26",
+        "tonalRamp": [
+          "#0b0410",
+          "#1c0a26",
+          "#33213f",
+          "#4a3a55",
+          "#594a63",
+          "#8a7d93",
+          "#bdb4c3",
+          "#ebe7ee"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#594a63",
+        "tonalRamp": [
+          "#1c0a26",
+          "#33213f",
+          "#4a3a55",
+          "#594a63",
+          "#7b6c85",
+          "#9d91a5",
+          "#c4bccb",
+          "#ebe7ee"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Security Tint Paper",
+        "canonical": "#f3eef6",
+        "tonalRamp": [
+          "#3d3442",
+          "#6b6170",
+          "#9a8fa0",
+          "#c4b9cb",
+          "#dcd1e3",
+          "#e8dfee",
+          "#f3eef6",
+          "#fbf9fc"
+        ]
+      },
+      "paper-deep": {
+        "role": "neutral",
+        "displayName": "Deep Tint",
+        "canonical": "#e8dfee"
+      },
+      "paper-white": {
+        "role": "neutral",
+        "displayName": "Bright Stock",
+        "canonical": "#fbf9fc"
+      },
+      "on-violet": {
+        "role": "neutral",
+        "displayName": "On Violet",
+        "canonical": "#f6f0fa"
+      },
+      "on-violet-muted": {
+        "role": "neutral",
+        "displayName": "On Violet Muted",
+        "canonical": "#cdb9db"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only, over the guilloche rosette."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Process station titles and case study subheads."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Service names and numbered promise lines."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running copy at a 66ch measure."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Hero sub and section intros."
+      },
+      "label": {
+        "displayName": "Legend",
+        "purpose": "Expanded microtext caps for definition terms, list captions and document meta. Never above a heading."
+      },
+      "serial": {
+        "displayName": "Serial",
+        "purpose": "Red tabular V- and AX- numbers."
+      },
+      "microtext": {
+        "displayName": "Microtext",
+        "purpose": "Decorative 7px border strips, aria-hidden."
+      },
+      "counter": {
+        "displayName": "Counter",
+        "purpose": "Roman promise counters, sheet serials, chart ticks (0.8rem)."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Field labels, consent, result labels, origin tickets (0.8125rem, --step--1)."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Client names, footer base line, coupon Free mark (0.85rem)."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Meta lines, notes, errors, captions, nav CTA (0.875rem)."
+      },
+      "ui": {
+        "displayName": "UI",
+        "purpose": "Nav links, voucher serial and description (0.9rem)."
+      },
+      "ui-strong": {
+        "displayName": "UI Strong",
+        "purpose": "Buttons, short service lines, certificate terms, footer description (0.95rem)."
+      },
+      "input": {
+        "displayName": "Input",
+        "purpose": "Text inside form fields (1rem)."
+      },
+      "value-sm": {
+        "displayName": "Value Small",
+        "purpose": "Case hub result values."
+      },
+      "value": {
+        "displayName": "Value",
+        "purpose": "Certificate row values."
+      },
+      "register-value": {
+        "displayName": "Register Value",
+        "purpose": "Contact register entries."
+      },
+      "stamp": {
+        "displayName": "Stamp",
+        "purpose": "The Reserved stamp."
+      },
+      "voucher-title": {
+        "displayName": "Voucher Title",
+        "purpose": "Voucher and dialog headings."
+      },
+      "unit": {
+        "displayName": "Unit",
+        "purpose": "Coupon hour unit, italic."
+      },
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "About core-belief quote, italic."
+      },
+      "sheet-link": {
+        "displayName": "Sheet Link",
+        "purpose": "Mobile navigation sheet links."
+      },
+      "figure-total": {
+        "displayName": "Figure Total",
+        "purpose": "Certificate total row."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Case study result figures."
+      },
+      "step-numeral": {
+        "displayName": "Step Numeral",
+        "purpose": "Approach step numbers."
+      },
+      "case-headline": {
+        "displayName": "Case Headline",
+        "purpose": "Case file page headline."
+      },
+      "figure-hero": {
+        "displayName": "Figure Hero",
+        "purpose": "Hero denomination figure in 7 slots."
+      },
+      "station-numeral-sm": {
+        "displayName": "Station Numeral Small",
+        "purpose": "Process spine numbers below 860px."
+      },
+      "station-numeral": {
+        "displayName": "Station Numeral",
+        "purpose": "Process spine numbers."
+      },
+      "denomination-sm": {
+        "displayName": "Denomination Small",
+        "purpose": "Coupon denomination below 760px."
+      },
+      "quote-mark": {
+        "displayName": "Quote Mark",
+        "purpose": "Testimonial opening mark."
+      },
+      "denomination": {
+        "displayName": "Denomination",
+        "purpose": "Coupon denomination 1."
+      }
+    },
+    "shadows": [
+      {
+        "name": "document-lift",
+        "value": "0 30px 60px -36px rgb(46 0 68 / 0.45)",
+        "purpose": "Voucher and certificate lift."
+      },
+      {
+        "name": "coupon-lift",
+        "value": "0 40px 80px -50px rgb(46 0 68 / 0.55)",
+        "purpose": "Offer coupon lift."
+      },
+      {
+        "name": "button-hover",
+        "value": "0 8px 20px -10px rgb(46 0 68 / 0.6)",
+        "purpose": "Ink button hover only."
+      },
+      {
+        "name": "nav-scrolled",
+        "value": "0 10px 24px -22px rgb(46 0 68 / 0.5)",
+        "purpose": "Sticky nav once scrolled."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 3px rgb(75 0 110 / 0.14)",
+        "purpose": "Focused inputs."
+      },
+      {
+        "name": "engraved-inset",
+        "value": "inset 0 0 0 1px #4b006e, inset 0 0 0 3px #4b006e, inset 0 0 0 4px rgb(246 240 250 / 0.35)",
+        "purpose": "Engraved inner line on the ink button."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The single easing for all motion."
+      },
+      {
+        "name": "guilloche-draw",
+        "value": "2.4s ease-out, 28ms stagger per path",
+        "purpose": "Hero rosette line-draw on load. Reduced motion shows the finished drawing."
+      },
+      {
+        "name": "stamp-land",
+        "value": "420ms ease-out, scale 1.6 to 1 with blur 4px to 0, rotated -6deg",
+        "purpose": "Voucher 'Reserved' stamp on submit. Reduced motion shows the placed stamp."
+      },
+      {
+        "name": "state-quick",
+        "value": "160-260ms",
+        "purpose": "Hover, color, underline and border transitions."
+      },
+      {
+        "name": "state-enter",
+        "value": "260-380ms, fade plus a few px of travel",
+        "purpose": "Nav sheet, dialog and service panel entering."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "form-single",
+        "value": "560px"
+      },
+      {
+        "name": "stack",
+        "value": "860px"
+      },
+      {
+        "name": "hero-stack",
+        "value": "960px"
+      },
+      {
+        "name": "nav-sheet",
+        "value": "1020px"
+      },
+      {
+        "name": "page",
+        "value": "1240px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "The primary action: book the free audit.",
+      "html": "<button class=\"ds-btn-ink\">Book Free Audit</button>",
+      "css": ".ds-btn-ink { display: inline-flex; align-items: center; min-height: 52px; padding: 0.85rem 1.6rem; font-family: Archivo, system-ui, sans-serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.02em; border: 0; border-radius: 2px; cursor: pointer; background: #4b006e; color: #f6f0fa; box-shadow: inset 0 0 0 1px #4b006e, inset 0 0 0 3px #4b006e, inset 0 0 0 4px rgb(246 240 250 / 0.35); transition: background-color 200ms cubic-bezier(0.16,1,0.3,1), box-shadow 200ms cubic-bezier(0.16,1,0.3,1), transform 200ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-ink:hover { background: #2e0044; box-shadow: inset 0 0 0 1px #2e0044, inset 0 0 0 3px #2e0044, inset 0 0 0 4px rgb(246 240 250 / 0.5), 0 8px 20px -10px rgb(46 0 68 / 0.6); } .ds-btn-ink:active { transform: translateY(1px); } .ds-btn-ink:focus-visible { outline: 2px solid #c8102e; outline-offset: 3px; }"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary action on paper.",
+      "html": "<button class=\"ds-btn-line\">See case files</button>",
+      "css": ".ds-btn-line { display: inline-flex; align-items: center; min-height: 52px; padding: 0.85rem 1.6rem; font-family: Archivo, system-ui, sans-serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.02em; border: 0; border-radius: 2px; cursor: pointer; background: transparent; color: #4b006e; box-shadow: inset 0 0 0 1px #4b006e; transition: background-color 200ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-line:hover { background: #e8dfee; } .ds-btn-line:focus-visible { outline: 2px solid #c8102e; outline-offset: 3px; }"
+    },
+    {
+      "name": "Paper Button",
+      "kind": "button",
+      "refersTo": "button-paper",
+      "description": "Primary action placed on a violet ground.",
+      "html": "<div style=\"background:#4b006e;padding:24px\"><button class=\"ds-btn-paper\">Book Free Audit</button></div>",
+      "css": ".ds-btn-paper { display: inline-flex; align-items: center; min-height: 52px; padding: 0.85rem 1.6rem; font-family: Archivo, system-ui, sans-serif; font-size: 0.95rem; font-weight: 700; border: 0; border-radius: 2px; cursor: pointer; background: #f6f0fa; color: #2e0044; transition: background-color 200ms cubic-bezier(0.16,1,0.3,1), box-shadow 200ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-paper:hover { background: #ffffff; box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.5); } .ds-btn-paper:focus-visible { outline: 2px solid #c8102e; outline-offset: 3px; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Voucher form field with label.",
+      "html": "<label class=\"ds-field\"><span>Business name</span><input placeholder=\"e.g. iHub Davao\" /></label>",
+      "css": ".ds-field { display: grid; gap: 0.3rem; font-family: Archivo, system-ui, sans-serif; } .ds-field span { font-size: 0.8125rem; font-weight: 600; color: #1c0a26; } .ds-field input { min-height: 46px; padding: 0.65rem 0.8rem; font: inherit; font-size: 1rem; background: #f3eef6; border: 1px solid rgb(75 0 110 / 0.22); border-radius: 2px; color: #1c0a26; caret-color: #c8102e; transition: border-color 160ms cubic-bezier(0.16,1,0.3,1), background-color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-field input::placeholder { color: #7b6c85; } .ds-field input:hover { border-color: #4b006e; } .ds-field input:focus-visible { outline: none; border-color: #4b006e; background: #fbf9fc; box-shadow: 0 0 0 3px rgb(75 0 110 / 0.14); }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Sticky paper bar with underline-draw links and the audit CTA.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" class=\"ds-nav-link is-current\">Home</a><a href=\"#\" class=\"ds-nav-link\">Services</a><a href=\"#\" class=\"ds-nav-link\">Case files</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 0.25rem; height: 72px; align-items: center; padding: 0 24px; background: #f3eef6; border-bottom: 1px solid rgb(75 0 110 / 0.22); font-family: Archivo, system-ui, sans-serif; } .ds-nav-link { position: relative; padding: 0.5rem 0.75rem; font-size: 0.9rem; font-weight: 600; color: #1c0a26; text-decoration: none; border-radius: 2px; transition: color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-nav-link::after { content: \"\"; position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.3rem; height: 1px; background: #4b006e; transform: scaleX(0); transform-origin: left; transition: transform 260ms cubic-bezier(0.16,1,0.3,1); } .ds-nav-link:hover, .ds-nav-link.is-current { color: #4b006e; } .ds-nav-link:hover::after, .ds-nav-link.is-current::after { transform: scaleX(1); } .ds-nav-link:focus-visible { outline: 2px solid #c8102e; outline-offset: 3px; }"
+    },
+    {
+      "name": "Audit Voucher",
+      "kind": "custom",
+      "refersTo": "voucher",
+      "description": "Numbered coupon frame with perforation, double engraved border and red serial.",
+      "html": "<div class=\"ds-voucher\"><div class=\"ds-voucher-head\"><h3>Free 1-hour marketing audit</h3><span class=\"ds-serial\">V-0001</span></div><p>We review your marketing and show you what to fix first.</p><span class=\"ds-stamp\">Reserved</span></div>",
+      "css": ".ds-voucher { position: relative; max-width: 420px; padding: 2rem; background: #fbf9fc; color: #1c0a26; border: 1px solid #4b006e; outline: 1px solid rgb(75 0 110 / 0.22); outline-offset: 5px; box-shadow: 0 30px 60px -36px rgb(46 0 68 / 0.45); font-family: Archivo, system-ui, sans-serif; } .ds-voucher::before { content: \"\"; position: absolute; left: 18px; right: 18px; top: -10px; border-top: 2px dotted rgb(75 0 110 / 0.22); } .ds-voucher-head { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; } .ds-voucher h3 { margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-weight: 700; font-size: 1.9rem; line-height: 1.05; letter-spacing: -0.02em; color: #4b006e; } .ds-voucher p { margin: 0.5rem 0 1rem; padding-bottom: 1rem; border-bottom: 1px solid rgb(75 0 110 / 0.14); font-size: 0.9rem; color: #594a63; } .ds-serial { padding-top: 0.35rem; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; color: #c8102e; white-space: nowrap; } .ds-stamp { display: inline-block; padding: 0.3rem 1rem; font-size: 1.6rem; font-weight: 800; font-stretch: 125%; letter-spacing: 0.18em; text-transform: uppercase; color: #c8102e; border: 3px double #c8102e; transform: rotate(-6deg); }"
+    },
+    {
+      "name": "Denomination Figure",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "A figure in fixed equal-width slots over 7% ghost 8s, padded with empty leading ghost cells to a fixed slot count (7 hero, 6 certificate), with its origin ticket.",
+      "html": "<div class=\"ds-denom\"><span class=\"ds-figure\"><span class=\"ds-cell\"><i>8</i></span><span class=\"ds-cell\"><i>8</i><b>1</b></span><span class=\"ds-cell\"><i>8</i><b>1</b></span><span class=\"ds-cell\"><i>8</i><b>2</b></span><span class=\"ds-mark\">,</span><span class=\"ds-cell\"><i>8</i><b>6</b></span><span class=\"ds-cell\"><i>8</i><b>0</b></span><span class=\"ds-cell\"><i>8</i><b>0</b></span><span class=\"ds-mark\">+</span></span><span class=\"ds-origin\">iHub Davao <span class=\"ds-dot\"></span> Unique accounts reached <span class=\"ds-dot\"></span> Latest 3 months</span></div>",
+      "css": ".ds-denom { display: grid; gap: 0.6rem; padding-top: 1.25rem; border-top: 1px solid rgb(75 0 110 / 0.22); font-family: Archivo, system-ui, sans-serif; } .ds-figure { display: inline-flex; align-items: baseline; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 3.5rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; color: #4b006e; font-variant-numeric: lining-nums tabular-nums; } .ds-cell { display: inline-grid; justify-items: center; width: 0.66em; } .ds-cell > * { grid-area: 1 / 1; font-style: normal; font-weight: inherit; } .ds-cell i { color: rgb(75 0 110 / 0.07); user-select: none; } .ds-origin { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.7rem; font-size: 0.8125rem; color: #594a63; } .ds-dot { width: 3px; height: 3px; border-radius: 50%; background: currentColor; }"
+    },
+    {
+      "name": "Legend and Double Rule",
+      "kind": "chip",
+      "refersTo": "",
+      "description": "Microtext legend labeling data beside a serial, over a double hairline rule.",
+      "html": "<div class=\"ds-meta\"><div class=\"ds-rule\"></div><div class=\"ds-meta-row\"><span class=\"ds-legend\">Case file · iHub Davao</span><span class=\"ds-serial-sm\">AX-0002</span></div></div>",
+      "css": ".ds-meta { display: grid; gap: 0.75rem; font-family: Archivo, system-ui, sans-serif; } .ds-rule { height: 5px; border-top: 1px solid rgb(75 0 110 / 0.22); border-bottom: 1px solid rgb(75 0 110 / 0.22); } .ds-meta-row { display: flex; justify-content: space-between; gap: 1rem; } .ds-legend { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; font-stretch: 125%; color: #594a63; } .ds-serial-sm { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; color: #c8102e; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Marketing Printed Like Value",
+    "overview": "The site is engraved security print. Every surface is a sheet of pale lilac security-tint paper carrying violet intaglio line work: generated guilloche rosettes and bands, crossing line screens, double hairline rules, microtext border strips, and red serial numerals. Figures are printed like denominations, into fixed slots with ghost cells, and each one carries an origin ticket naming the client it came from. Offers are vouchers with perforated edges and V- serials; case studies are AX-numbered case files.\n\nDensity is deliberate rather than busy: wide paper margins, one framed document per section at most, and hierarchy carried by scale contrast in a single display face rather than by color blocks, cards, or badges. The violet is the brand ink and does almost all the work; red and gold are security-print accents that appear in tiny, purposeful quantities.\n\nThe world rejects the purple-gradient agency page with a fake analytics dashboard: no color gradients, no glass panels, no icon-card grids, and no metric that cannot be traced to a named client.",
+    "keyCharacteristics": [
+      "Lilac tint paper ground with violet intaglio line work (guilloche, line screens, double hairlines).",
+      "Bodoni Moda at heavy intaglio weight for display; Archivo for body; expanded Archivo caps for microtext legends.",
+      "Red serial numerals (V-0001, AX-0002, roman counters) as the only warm accent.",
+      "Framed documents (voucher, certificate, coupon) instead of cards: 1px violet border plus an offset hairline outline.",
+      "Motion limited to the guilloche line-draw and the \"Reserved\" stamp, plus short functional state transitions."
+    ],
+    "rules": [
+      {
+        "name": "The Serial Red Rule",
+        "body": "Red marks identity and state only: serial numbers, counters, focus, errors, the caret, the stamp. It is never a fill, a headline color, or a button.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Seal Rule",
+        "body": "Gold appears as one small rosette seal per document, and nowhere else.",
+        "section": "colors"
+      },
+      {
+        "name": "The Line Screen Rule",
+        "body": "Gradients exist only as the print process uses them: repeating line screens at very low alpha (0.035 violet hatching at plus and minus 62 degrees) and mask fades on guilloche. Never a color-to-color gradient, never gradient text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Scale-Only Hierarchy Rule",
+        "body": "Hierarchy comes from size and weight contrast inside one display face. Emphasis inside a display line is the same face in violet italic, never a second color block or a badge.",
+        "section": "typography"
+      },
+      {
+        "name": "The Legend Is Not An Eyebrow Rule",
+        "body": "The expanded-caps legend labels data (definition terms, client strips, document meta beside a serial). It never sits above a section heading as a kicker.",
+        "section": "typography"
+      },
+      {
+        "name": "The Exposed Spine Rule",
+        "body": "Sequences (the Audit, Execution, Optimization process) hang off a visible double engraved line: 1px violet plus 1px engraved line, 5px apart, with large Bodoni numerals knocked out of it on paper.",
+        "section": "layout"
+      },
+      {
+        "name": "The Engraved Frame Rule",
+        "body": "A container earns presence through a double engraved border (border plus offset outline), not through a card fill, a radius, or a heavy shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do print every figure with its origin ticket and a named client; the iHub figures are the canonical proof.",
+      "Do number documents: V- serials on vouchers, AX- serials on case files, in serial red, tabular.",
+      "Do frame important containers with the double engraved border (1px violet border plus 1px engraved-line outline offset 5 to 7px).",
+      "Do separate content with double hairline rules and 1px engraved lines rather than boxes.",
+      "Do carry hierarchy by Bodoni scale contrast alone; emphasize with violet italic in the same face.",
+      "Do keep red to serials, counters, focus, errors, and the stamp, and gold to one seal per document.",
+      "Do give every animation a reduced-motion final state."
+    ],
+    "donts": [
+      "Don't put a legend, kicker, or eyebrow label above a section heading.",
+      "Don't build grids of cards with icons; services and offers are rows, panels, and documents.",
+      "Don't use color-to-color gradients or gradient text; only low-alpha line screens and guilloche mask fades.",
+      "Don't use glass, frosted panels, or blurred translucent surfaces.",
+      "Don't show any metric that is not attributed to a named client (no aggregate \"+147%\", \"4.5x ROI\" style claims).",
+      "Don't round corners beyond 2px except on genuinely circular elements.",
+      "Don't add decorative motion beyond the guilloche line-draw and the voucher stamp."
+    ]
+  }
+}

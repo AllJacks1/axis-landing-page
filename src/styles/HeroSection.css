@@ -11,10 +11,7 @@
 .hero__note {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  grid-template-areas:
-    "copy voucher"
-    "denom voucher";
-  grid-template-rows: auto 1fr;
+  grid-template-areas: "copy voucher";
   column-gap: clamp(2rem, 5vw, 5rem);
   align-items: start;
   padding-block: clamp(2rem, 4vw, 3rem) clamp(2.5rem, 5vw, 3.5rem);
@@ -70,40 +67,6 @@
   font-style: italic;
   font-size: var(--step-1);
   color: var(--violet);
-}
-
-/* Denomination corner: one real figure with its origin ticket */
-.hero__denomination {
-  grid-area: denom;
-  margin-top: clamp(2rem, 4vw, 3rem);
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--violet-line);
-  display: grid;
-  gap: 0.6rem;
-  max-width: 34rem;
-}
-
-.hero__figure {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.4rem 1rem;
-}
-
-.hero__figure-num {
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 1.8rem + 2.6vw, 3.75rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: var(--violet);
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
-.hero__figure-label {
-  font-size: var(--step-0);
-  font-weight: 600;
-  color: var(--ink);
 }
 
 .hero__voucher {
@@ -218,17 +181,12 @@
     grid-template-columns: 1fr;
     grid-template-areas:
       "copy"
-      "voucher"
-      "denom";
+      "voucher";
     row-gap: 2.5rem;
   }
 
   .hero__rosette {
     left: 68%;
-  }
-
-  .hero__denomination {
-    margin-top: 0;
   }
 
   .hero__title {

@@ -8,7 +8,6 @@ import axialLogo from "../assets/axial_logo.png";
 import astriaLogo from "../assets/astria_logo.png";
 import AuditForm from "./AuditForm";
 import { GuillocheRosette } from "./Guilloche";
-import { FigureSlot } from "./PrintMarks";
 import "../styles/HeroSection.css";
 
 const clients = [
@@ -44,22 +43,6 @@ const HeroSection: React.FC = () => {
             into real customers.
           </p>
           <p className="hero__punch">Because likes don't pay the bills. Results do.</p>
-        </div>
-
-        <div className="hero__denomination">
-          <div className="hero__figure">
-            <FigureSlot className="hero__figure-num" value="112,600+" slots={7} />
-            <span className="hero__figure-label">unique accounts reached</span>
-          </div>
-          <div className="origin">
-            <span>iHub Coworking Space &amp; Bistro</span>
-            <span className="origin__dot" />
-            <span>latest 3 months</span>
-            <span className="origin__dot" />
-            <Link to="/case-studies/ihub-davao" className="link-arrow">
-              Read case file AX-0002 <ArrowRight size={14} />
-            </Link>
-          </div>
         </div>
 
         <div className="hero__voucher">

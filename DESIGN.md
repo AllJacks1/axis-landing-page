@@ -40,61 +40,61 @@ typography:
     fontWeight: 700
     lineHeight: 1.1
   body:
-    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Georgia, Iowan Old Style, Times New Roman, Noto Serif, serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.6
   lede:
-    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Georgia, Iowan Old Style, Times New Roman, Noto Serif, serif"
     fontSize: "1.25rem"
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Georgia, Iowan Old Style, Times New Roman, Noto Serif, serif"
     fontSize: "0.75rem"
     fontWeight: 600
     letterSpacing: "0.16em"
     fontVariation: "\"wdth\" 125"
   serial:
-    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Georgia, Iowan Old Style, Times New Roman, Noto Serif, serif"
     fontWeight: 700
     letterSpacing: "0.08em"
     fontFeature: "\"tnum\""
   microtext:
-    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Georgia, Iowan Old Style, Times New Roman, Noto Serif, serif"
     fontSize: "7px"
     fontWeight: 600
     lineHeight: 1
     letterSpacing: "0.18em"
     fontVariation: "\"wdth\" 125"
   counter:
-    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Georgia, Iowan Old Style, Times New Roman, Noto Serif, serif"
     fontSize: "0.8rem"
     fontWeight: 700
     letterSpacing: "0.08em"
   caption:
-    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Georgia, Iowan Old Style, Times New Roman, Noto Serif, serif"
     fontSize: "0.8125rem"
     fontWeight: 600
     lineHeight: 1.45
   meta:
-    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Georgia, Iowan Old Style, Times New Roman, Noto Serif, serif"
     fontSize: "0.85rem"
     fontWeight: 400
   small:
-    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Georgia, Iowan Old Style, Times New Roman, Noto Serif, serif"
     fontSize: "0.875rem"
     fontWeight: 400
   ui:
-    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Georgia, Iowan Old Style, Times New Roman, Noto Serif, serif"
     fontSize: "0.9rem"
     fontWeight: 600
   ui-strong:
-    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Georgia, Iowan Old Style, Times New Roman, Noto Serif, serif"
     fontSize: "0.95rem"
     fontWeight: 700
   input:
-    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Georgia, Iowan Old Style, Times New Roman, Noto Serif, serif"
     fontSize: "1rem"
     fontWeight: 400
   value-sm:
@@ -112,7 +112,7 @@ typography:
     fontWeight: 700
     lineHeight: 1.2
   stamp:
-    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Georgia, Iowan Old Style, Times New Roman, Noto Serif, serif"
     fontSize: "1.6rem"
     fontWeight: 800
     letterSpacing: "0.18em"
@@ -252,7 +252,7 @@ The world rejects the purple-gradient agency page with a fake analytics dashboar
 
 **Key Characteristics:**
 - Lilac tint paper ground with violet intaglio line work (guilloche, line screens, double hairlines).
-- Bodoni Moda at heavy intaglio weight for display; Archivo for body; expanded Archivo caps for microtext legends.
+- Bodoni Moda at heavy intaglio weight for display; Georgia for body; tracked Georgia caps for microtext legends.
 - Red serial numerals (V-0001, AX-0002, roman counters) as the only warm accent.
 - Framed documents (voucher, certificate, coupon) instead of cards: 1px violet border plus an offset hairline outline.
 - Motion limited to the guilloche line-draw and the "Reserved" stamp, plus short functional state transitions.
@@ -291,8 +291,8 @@ One brand ink on tinted paper, with a red serial and an aged-gold seal used as s
 ## Typography
 
 **Display Font:** Bodoni Moda (with Didot, Bodoni 72, Georgia), self-hosted variable 400 to 900
-**Body Font:** Archivo (with system-ui), self-hosted variable 100 to 900
-**Label Font:** Archivo at 125% width, uppercase, wide tracking
+**Body Font:** Georgia (system serif stack: Iowan Old Style, Times New Roman, Noto Serif)
+**Label Font:** Georgia, uppercase, wide tracking
 
 **Character:** A high-contrast Didone cut heavy like banknote intaglio, against a sturdy grotesque that expands into microtext caps for the print's legends. Numerals are lining throughout; serials are tabular.
 
@@ -306,7 +306,7 @@ One brand ink on tinted paper, with a red serial and an aged-gold seal used as s
 - **Label** (600, 0.75rem, 0.16em, uppercase, 125% width): legends for definition terms, list captions, document meta lines.
 - **Serial** (700, tabular, 0.08em, red): V- and AX- numbers, sized to context.
 
-**Small UI steps** (Archivo). The shipped interface uses a fine small ramp below body, and each step has a fixed job:
+**Small UI steps** (Georgia). The shipped interface uses a fine small ramp below body, and each step has a fixed job:
 - **Microtext** (600, 7px, 0.18em, 125% width, caps): decorative border strips only, aria-hidden, in engraved-line violet.
 - **Counter** (700, 0.8rem, 0.08em): roman promise counters, serials in the mobile sheet, chart tick text.
 - **Caption** (600, 0.8125rem, the `--step--1` token): field labels, consent text, result labels, origin tickets.
@@ -319,7 +319,7 @@ One brand ink on tinted paper, with a red serial and an aged-gold seal used as s
 **Component display sizes** (Bodoni Moda unless noted). Figures and document titles sit outside the section ramp at fixed sizes:
 - **Value small** (700, 1.2rem) and **Value** (700, 1.35rem): case hub result values and certificate row values.
 - **Register value** (700, clamp 1.15rem to 1.6rem): contact register entries.
-- **Stamp** (Archivo 800, 1.6rem, 125% width, caps): the "Reserved" stamp.
+- **Stamp** (Georgia 800, 1.6rem, 125% width, caps): the "Reserved" stamp.
 - **Voucher title** (700, clamp 1.6rem to 2.1rem, 1.05): voucher and dialog headings.
 - **Unit** (italic, 1.75rem): the coupon's "hour" unit.
 - **Quote** (700 italic, clamp 1.75rem to 2.75rem, 1.05): the About core-belief quote.
@@ -368,7 +368,7 @@ Corners are print-square: a 2px hairline radius on buttons, inputs, checkboxes, 
 
 ### Buttons
 Solid, engraved, unhurried.
-- **Shape:** print-square (2px), min height 52px, Archivo 700 at 0.95rem.
+- **Shape:** print-square (2px), min height 52px, Georgia 700 at 0.95rem.
 - **Ink (primary):** violet fill, on-violet text, with an inset double line (`inset 0 0 0 3px violet, inset 0 0 0 4px rgb(246 240 250 / 0.35)`) that reads as an engraved border. The one primary action is the free audit.
 - **Hover / Active:** deepens to violet-deep with the hover lift; presses down 1px on active. 200ms ease-out.
 - **Line:** transparent with a 1px violet inset line, violet text; hover fills deep tint.
@@ -381,11 +381,11 @@ Solid, engraved, unhurried.
 - **Hover:** border goes violet.
 - **Focus:** violet border, bright stock fill, 3px hairline halo; no outline.
 - **Error:** serial-red border on `:user-invalid`; error text in serial red.
-- **Labels:** 0.8125rem Archivo 600 in ink; optional markers in muted ink at 400.
+- **Labels:** 0.8125rem Georgia 600 in ink; optional markers in muted ink at 400.
 - **Checkbox:** 20px square, 1px violet border, fills violet when checked.
 
 ### Navigation
-Sticky paper bar, 72px tall, logo left, links and audit CTA right. Links are Archivo 600 at 0.9rem; hover and current state turn violet and draw a 1px violet underline from the left (260ms). Once scrolled, a 1px engraved line and soft shadow appear. Below 1020px it becomes a full-height paper sheet with Bodoni 700 links at 1.9rem, each prefixed by a red serial and divided by hairlines, the CTA pinned to the bottom.
+Sticky paper bar, 72px tall, logo left, links and audit CTA right. Links are Georgia 600 at 0.9rem; hover and current state turn violet and draw a 1px violet underline from the left (260ms). Once scrolled, a 1px engraved line and soft shadow appear. Below 1020px it becomes a full-height paper sheet with Bodoni 700 links at 1.9rem, each prefixed by a red serial and divided by hairlines, the CTA pinned to the bottom.
 
 ### Audit Voucher (signature)
 The working audit form printed as a numbered coupon: bright stock, double engraved frame, dotted perforation along the top, microtext strips along top and bottom edges, a red serial beside a violet Bodoni title, and a gold seal in the bottom-right corner. On submit, a red double-bordered "Reserved" stamp in expanded caps lands rotated -6 degrees (420ms scale-and-focus). Reduced motion shows the stamp already placed.

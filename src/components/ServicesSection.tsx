@@ -1,16 +1,16 @@
 import React, { useState } from "react";
-import "../styles/ServicesSection.css";
-// Import your service images
+import { ArrowRight, Plus } from "lucide-react";
 import socialMediaImg from "../assets/social-media-management.jpg";
 import brandingImg from "../assets/branding.png";
 import advertisingImg from "../assets/paid-advertising.jpg";
 import productionImg from "../assets/photo-video-production.jpg";
 import strategyImg from "../assets/marketing-strategy.jpg";
 import consultingImg from "../assets/marketing-consultation.jpg";
-import ServiceModal from "./ServiceModal";
-import ContactModal from "./ContactModal";
+import { useAudit } from "./auditContext";
+import "../styles/ServicesSection.css";
 
 interface Service {
+  id: string;
   image: string;
   title: string;
   shortDescription: string;
@@ -20,10 +20,10 @@ interface Service {
 
 const services: Service[] = [
   {
+    id: "social-media",
     image: socialMediaImg,
     title: "Social Media Management",
-    shortDescription:
-      "Strategic content planning and engagement across all platforms.",
+    shortDescription: "Strategic content planning and engagement across all platforms.",
     fullDescription:
       "We create and execute comprehensive social media strategies that build brand awareness, engage your audience, and drive conversions. Our team handles everything from content creation to community management.",
     features: [
@@ -34,10 +34,10 @@ const services: Service[] = [
     ],
   },
   {
+    id: "branding-design",
     image: brandingImg,
     title: "Branding & Design",
-    shortDescription:
-      "Logos, visuals, and comprehensive brand identity systems.",
+    shortDescription: "Logos, visuals, and comprehensive brand identity systems.",
     fullDescription:
       "We craft distinctive brand identities that resonate with your target audience and set you apart from competitors. From logo design to complete brand guidelines, we ensure consistency across all touchpoints.",
     features: [
@@ -49,11 +49,12 @@ const services: Service[] = [
     ],
   },
   {
+    id: "paid-advertising",
     image: advertisingImg,
     title: "Paid Advertising",
     shortDescription: "Conversion-driven ad campaigns that maximize ROI.",
     fullDescription:
-      "Our data-driven approach to paid advertising ensures every dollar spent contributes to your business growth. We optimize campaigns across multiple platforms to reach your ideal customers at the right time.",
+      "Our data-driven approach to paid advertising ensures every peso spent contributes to your business growth. We optimize campaigns across multiple platforms to reach your ideal customers at the right time.",
     features: [
       "Google Ads and search campaign management",
       "Meta (Facebook/Instagram) advertising",
@@ -61,6 +62,7 @@ const services: Service[] = [
     ],
   },
   {
+    id: "photo-video",
     image: productionImg,
     title: "Photo & Video Production",
     shortDescription: "Scroll-stopping visuals that capture attention.",
@@ -75,6 +77,7 @@ const services: Service[] = [
     ],
   },
   {
+    id: "marketing-strategy",
     image: strategyImg,
     title: "Marketing Strategy",
     shortDescription: "Data-driven growth direction and market analysis.",
@@ -89,6 +92,7 @@ const services: Service[] = [
     ],
   },
   {
+    id: "marketing-consulting",
     image: consultingImg,
     title: "Marketing Consulting",
     shortDescription: "Expert guidance and strategic campaign planning.",
@@ -105,63 +109,69 @@ const services: Service[] = [
 ];
 
 const ServicesSection: React.FC = () => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedService, setSelectedService] = useState<Service | null>(null);
-
-  const openModal = (e: React.MouseEvent) => {
-    e.preventDefault();
-    setIsModalOpen(true);
-    setSelectedService(null);
-  };
+  const [open, setOpen] = useState<string | null>(null);
+  const openAudit = useAudit();
 
   return (
-    <section id="services" className="services-section">
-      <div className="services-container">
-        {/* Section Header */}
-        <div className="services-header">
-          <span className="services-tagline">What We Offer</span>
-          <h2 className="services-headline">
-            Our <span className="text-accent">Marketing Solutions</span>
+    <section id="services" className="services section" aria-labelledby="services-title">
+      <div className="page">
+        <header className="services__head">
+          <h2 id="services-title" className="services__title">
+            Our <span className="ink-accent">Marketing Solutions</span>
           </h2>
-        </div>
+          <p className="services__note">
+            Six services, one strategy behind them. Open any line for what's included.
+          </p>
+        </header>
 
-        {/* Services Grid */}
-        <div className="services-grid">
-          {services.map((service, index) => (
-            <div
-              key={index}
-              className="service-card"
-              onClick={() => setSelectedService(service)}
-            >
-              <div className="service-image-wrapper">
-                <img
-                  src={service.image}
-                  alt={service.title}
-                  className="service-image"
-                />
-                <div className="service-image-overlay">
-                  <span className="service-read-more">Read Description</span>
+        <ul className="services__ledger">
+          {services.map((s) => {
+            const isOpen = open === s.id;
+            const panelId = `svc-${s.id}`;
+            return (
+              <li key={s.id} className={`svc ${isOpen ? "is-open" : ""}`}>
+                <button
+                  className="svc__row"
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  onClick={() => setOpen(isOpen ? null : s.id)}
+                >
+                  <img className="svc__thumb" src={s.image} alt="" loading="lazy" />
+                  <span className="svc__name">{s.title}</span>
+                  <span className="svc__short">{s.shortDescription}</span>
+                  <span className="svc__toggle" aria-hidden="true">
+                    <Plus size={20} />
+                  </span>
+                </button>
+
+                <div id={panelId} className="svc__panel" role="region" aria-label={s.title} hidden={!isOpen}>
+                  <img className="svc__image" src={s.image} alt={s.title} loading="lazy" />
+                  <div className="svc__body">
+                    <p>{s.fullDescription}</p>
+                    <h3 className="legend">What's included</h3>
+                    <ul className="svc__features">
+                      {s.features.map((f) => (
+                        <li key={f}>{f}</li>
+                      ))}
+                    </ul>
+                    <button
+                      className="btn btn--ink"
+                      onClick={() =>
+                        openAudit({
+                          title: `Inquire about ${s.title}`,
+                          service: s.id,
+                        })
+                      }
+                    >
+                      Inquire about {s.title} <ArrowRight size={18} />
+                    </button>
+                  </div>
                 </div>
-              </div>
-              <h3 className="service-title">{service.title}</h3>
-              <p className="service-description">{service.shortDescription}</p>
-            </div>
-          ))}
-        </div>
+              </li>
+            );
+          })}
+        </ul>
       </div>
-
-      <ServiceModal
-        isOpen={!!selectedService}
-        onClose={() => setSelectedService(null)}
-        getStartedClicked={openModal}
-        service={selectedService}
-      />
-      <ContactModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        title={`Inquire about ${selectedService ? selectedService.title : "our services"}`}
-        description="Fill out the form below and we'll get back to you within 24 hours."
-      />
     </section>
   );
 };

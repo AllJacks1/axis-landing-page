@@ -1,166 +1,71 @@
+import React from "react";
+import { useAudit } from "./auditContext";
 import "../styles/Works.css";
-const items = [
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/Bangsilog.jpg",
-    title: "Bangsilog",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/yty.jpg",
-    title: "8th item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/Caesar.jpg",
-    title: "Caesar Salad",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/Chopsuey%20(1).jpg",
-    title: "Chopsuey Rice Bowl",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/Chopsuey.jpg",
-    title: "Chopsuey",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/Coffee%20&%20Muffin.jpg",
-    title: "Coffee and Muffin",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/Coffee%20Break.jpg",
-    title: "CoffeeBreak",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/Curry.jpg",
-    title: "Curry",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/Matchaaa.jpg",
-    title: "10th item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/Pasta%201.jpg",
-    title: "8th item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/Pasta%202.jpg",
-    title: "9th item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/Pasta%203.jpg",
-    title: "10th item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/Pasta%204.jpg",
-    title: "1st item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/drink.jpg",
-    title: "9th item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/Pork%20Adobo.jpg",
-    title: "2nd item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/Pork%20Tonkatsu.jpg",
-    title: "3rd item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/Salad%2010.png",
-    title: "4th item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/Teriyaki.jpg",
-    title: "5th item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/Tonkatsu.jpg",
-    title: "6th item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/Veggie%20Bowl.jpg",
-    title: "7th item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/Whisky.jpg",
-    title: "8th item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/iWork.jpg",
-    title: "9th item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/July%20first.jpg",
-    title: "10th item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/Productivity%20hub.jpg",
-    title: "8th item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/Remote%20work.jpg",
-    title: "9th item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/iStudy.jpg",
-    title: "10th item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/iStudy%20Goals.jpg",
-    title: "9th item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/iStudy%20Pass.jpg",
-    title: "10th item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/June%20iStudy.jpg",
-    title: "8th item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/Study%20Buddy%20(May%2011).jpg",
-    title: "9th item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/Study%20Session.jpg",
-    title: "10th item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/Study%20Smarter.jpg",
-    title: "9th item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/Chill%20Nights.jpg",
-    title: "10th item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/Focus.jpg",
-    title: "8th item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/Game%20Night.jpg",
-    title: "9th item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/Great%20Nights.jpg",
-    title: "10th item",
-  },
-  {
-    src: "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/iPlay%2015.jpg",
-    title: "10th item",
-  },
+
+const BASE = "https://gasrncdfxphcxiwjevzl.supabase.co/storage/v1/object/public/works/";
+
+const files = [
+  "Bangsilog.jpg", "Caesar.jpg", "Chill_Nights.jpg", "Chopsuey.jpg", "Chopsuey_1.jpg",
+  "Coffee_&_Muffin.jpg", "Coffee_Break.jpg", "Curry.jpg", "drink.jpg", "Game_Night.jpg",
+  "Great_Nights.jpg", "iPlay_15.jpg", "iStudy.jpg", "iStudy_Goals.jpg", "iStudy_Pass.jpg",
+  "iWork.jpg", "July_first.jpg", "June_iStudy.jpg", "Matchaaa.jpg", "Pasta_1.jpg",
+  "Pasta_2.jpg", "Pasta_3.jpg", "Pasta_4.jpg", "Pork_Adobo.jpg", "Pork_Tonkatsu.jpg",
+  "Productivity_hub.jpg", "Remote_work.jpg", "Salad_10.png", "Study_Buddy_(May11).jpg",
+  "Study_Session.jpg", "Study_Smarter.jpg", "Teriyaki.jpg", "Tonkatsu.jpg", "Veggie_Bowl.jpg",
+  "Whisky.jpg", "yty.jpg",
 ];
 
-function Works() {
+/* Title from the file name: "Coffee_&_Muffin.jpg" → "Coffee & Muffin" */
+const titleOf = (file: string) => {
+  const t = file
+    .replace(/\.[a-z]+$/i, "")
+    .replace(/\(.*?\)/g, "")
+    .replace(/_\d+$/, "")
+    .replace(/_/g, " ")
+    .trim();
+  return t.length > 3 ? t.charAt(0).toUpperCase() + t.slice(1) : "Social post";
+};
+
+const items = files.map((f, i) => ({
+  src: BASE + encodeURIComponent(f),
+  title: titleOf(f),
+  plate: `Pl. ${String(i + 1).padStart(2, "0")}`,
+}));
+
+const Works: React.FC = () => {
+  const openAudit = useAudit();
+
   return (
-    <div className="flexbox" style={{ marginTop: "80px" }}>
-      {items.map((item, index) => (
-        <div className="item" key={index}>
-          <img src={decodeURIComponent(item.src)} alt={item.title} />
-          {/* <p className="title">{item.title}</p> */}
-        </div>
-      ))}
+    <div className="works">
+      <header className="works__head page">
+        <h1 className="works__title">Works</h1>
+        <p className="works__sub">
+          Social content and campaign visuals made by Axis Marketing Solutions.
+        </p>
+      </header>
+
+      <ul className="works__sheet page">
+        {items.map((item) => (
+          <li key={item.plate} className="plate">
+            <figure>
+              <img src={item.src} alt={item.title} loading="lazy" decoding="async" />
+              <figcaption>
+                <span className="serial">{item.plate}</span>
+                <span>{item.title}</span>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+
+      <section className="works__close page">
+        <h2>Want work like this for your brand?</h2>
+        <button className="btn btn--ink" onClick={() => openAudit()}>
+          Book Free Audit
+        </button>
+      </section>
     </div>
   );
-}
+};
 
 export default Works;

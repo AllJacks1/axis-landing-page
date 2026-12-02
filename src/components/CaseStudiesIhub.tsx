@@ -10,6 +10,7 @@ import {
 import ihubLogo from "../assets/ihub_logo.png";
 import ihubHero from "../assets/ihub-hero.jpg";
 import "../styles/CaseStudyPage.css";
+import { useAudit } from "./auditContext";
 
 import {
   BarChart,
@@ -221,6 +222,7 @@ It was defined by the successful transformation of a functional workspace into a
 /* ─── COMPONENT ────────────────────────────────────────── */
 
 const CaseStudyPageIhub: React.FC = () => {
+  const openAudit = useAudit();
   const [activeStep, setActiveStep] = useState<number | null>(null);
 
   const study = caseStudies["ihub-davao"];
@@ -308,7 +310,7 @@ const CaseStudyPageIhub: React.FC = () => {
         {/* EXECUTIVE SUMMARY */}
         <section className="case-section case-section--highlight">
           <div className="section-header">
-            <span className="section-label">Executive Summary</span>
+            <h2 className="section-title">Executive Summary</h2>
           </div>
           <div className="case-body">
             {renderBodyText(study.executiveSummary)}
@@ -318,7 +320,6 @@ const CaseStudyPageIhub: React.FC = () => {
         {/* THE CHALLENGE */}
         <section className="case-section">
           <div className="section-header">
-            <span className="section-label">01 — The Challenge</span>
             <h2 className="section-title">The Challenge</h2>
           </div>
           <div className="case-body">
@@ -342,7 +343,6 @@ const CaseStudyPageIhub: React.FC = () => {
         {/* STRATEGIC OBJECTIVE */}
         <section className="case-section bg-light">
           <div className="section-header">
-            <span className="section-label">02 — Strategic Objective</span>
             <h2 className="section-title">Strategic Objective</h2>
           </div>
           <div className="case-body">
@@ -368,7 +368,6 @@ const CaseStudyPageIhub: React.FC = () => {
         {/* STRATEGIC APPROACH */}
         <section className="case-section">
           <div className="section-header">
-            <span className="section-label">03 — Strategic Approach</span>
             <h2 className="section-title">Strategic Approach</h2>
           </div>
           <div className="approach-steps">
@@ -394,7 +393,6 @@ const CaseStudyPageIhub: React.FC = () => {
         {/* EXECUTION SCOPE */}
         <section className="case-section bg-light">
           <div className="section-header">
-            <span className="section-label">04 — Execution Scope</span>
             <h2 className="section-title">Execution Scope</h2>
           </div>
           <div className="services-grid">
@@ -410,7 +408,6 @@ const CaseStudyPageIhub: React.FC = () => {
         {/* BUSINESS TRANSFORMATION */}
         <section className="case-section">
           <div className="section-header">
-            <span className="section-label">05 — Business Transformation</span>
             <h2 className="section-title">Business Transformation</h2>
           </div>
           <div className="transformation-grid">
@@ -435,7 +432,6 @@ const CaseStudyPageIhub: React.FC = () => {
         {/* STRATEGIC INSIGHT */}
         <section className="case-section bg-light">
           <div className="section-header">
-            <span className="section-label">06 — Strategic Insight</span>
             <h2 className="section-title">Strategic Insight</h2>
           </div>
           <div className="case-body">
@@ -446,7 +442,7 @@ const CaseStudyPageIhub: React.FC = () => {
         {/* KEY TAKEAWAY */}
         <section className="case-section case-section--key">
           <div className="section-header">
-            <span className="section-label">Key Takeaway</span>
+            <h2 className="section-title">Key Takeaway</h2>
           </div>
           <div className="key-takeaway">
             <div className="key-takeaway-content">
@@ -458,7 +454,6 @@ const CaseStudyPageIhub: React.FC = () => {
         {/* PROJECT SNAPSHOT / RESULTS */}
         <section className="results-section">
           <div className="section-header section-header--center">
-            <span className="section-label">PROJECT SNAPSHOT</span>
             <h2 className="section-title">Results That Speak</h2>
           </div>
           <div className="results-grid">
@@ -490,12 +485,12 @@ const CaseStudyPageIhub: React.FC = () => {
                   }
                 />
                 <Tooltip />
-                <Bar dataKey="value" radius={[8, 8, 0, 0]}>
+                <Bar dataKey="value" radius={[1, 1, 0, 0]}>
                   {study.chartData.map((_, i) => (
                     <Cell
                       key={i}
                       fill={
-                        i === 1 ? "#4b006e" : i === 3 ? "#7a1fb0" : "#c4b5fd"
+                        i === 1 ? "#4b006e" : "#9b7fb0"
                       }
                     />
                   ))}
@@ -537,7 +532,7 @@ const CaseStudyPageIhub: React.FC = () => {
         <div className="case-cta-content">
           <h2>Want similar results for your business?</h2>
           <p>Book a free 1-hour marketing strategy session with us.</p>
-          <button className="cta-primary">Book Your Free Audit Now</button>
+          <button className="cta-primary" onClick={() => openAudit()}>Book Your Free Audit Now</button>
         </div>
       </section>
     </>

@@ -19,39 +19,32 @@ const steps = [
   },
 ];
 
-const ProcessSection: React.FC = () => {
-  return (
-    <section id="process" className="process-section">
-      <div className="process-container">
-        {/* Section Header */}
-        <div className="process-header">
-          <span className="process-tagline">How It Works</span>
-          <h2 className="process-headline">
-            How We Turn <span className="text-accent">Vision Into Results</span>
-          </h2>
-        </div>
+/* The process as the page's exposed spine: one line, three stations */
+const ProcessSection: React.FC = () => (
+  <section id="process" className="process section" aria-labelledby="process-title">
+    <div className="process__grid page">
+      <h2 id="process-title" className="process__title">
+        How We Turn <span className="ink-accent">Vision Into Results</span>
+      </h2>
 
-        {/* Process Steps */}
-        <div className="process-steps">
-          {steps.map((item, index) => (
-            <div key={index} className="process-step">
-              <div className="step-number">{item.step}</div>
-              <div className="step-content">
-                <h3 className="step-title">{item.title}</h3>
-                <p className="step-description">{item.description}</p>
-              </div>
-              {index < steps.length - 1 && (
-                <div className="step-connector">
-                  <div className="step-connector-line"></div>
-                  <div className="step-connector-arrow">→</div>
-                </div>
-              )}
+      <ol className="process__spine">
+        {steps.map((s) => (
+          <li key={s.step} className="station">
+            <span className="station__num" aria-hidden="true">
+              {s.step}
+            </span>
+            <div className="station__body">
+              <h3 className="station__title">
+                <span className="visually-hidden">Step {Number(s.step)}: </span>
+                {s.title}
+              </h3>
+              <p>{s.description}</p>
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+);
 
 export default ProcessSection;

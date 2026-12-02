@@ -1,217 +1,101 @@
-import React, { useState, useEffect } from "react";
-import logo from "../assets/navbar_logo.png";
-import "../styles/NavigationBar.css";
-import ContactModal from "./ContactModal";
+import React, { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
+import logo from "../assets/navbar_logo.png";
+import { useAudit } from "./auditContext";
+import "../styles/NavigationBar.css";
+
+const links = [
+  { to: "/#services", label: "Services" },
+  { to: "/#process", label: "Process" },
+  { to: "/works", label: "Works" },
+  { to: "/case-studies", label: "Case Studies" },
+  { to: "/#about", label: "About" },
+  { to: "/#contact", label: "Contact" },
+];
 
 const NavigationBar: React.FC = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const openAudit = useAudit();
+  const { pathname } = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const scrollToSection = (sectionId: string) => {
-    // Check if we are on the index page
-    if (window.location.pathname !== "/") {
-      // Redirect to index and include the sectionId in the URL
-      window.location.href = `/#${sectionId}`;
-      return;
-    }
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    if (open) document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
 
-    // If already on index, just scroll
-    const element = document.getElementById(sectionId);
-    if (element) {
-      const offset = 80;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth",
-      });
-    }
-
-    setIsMobileMenuOpen(false);
-  };
-
-  const openModal = (e: React.MouseEvent) => {
-    e.preventDefault();
-    setIsModalOpen(true);
-    setIsMobileMenuOpen(false);
-  };
-
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
-  };
+  const isCurrent = (to: string) =>
+    !to.includes("#") && (pathname === to || pathname.startsWith(to + "/"));
 
   return (
-    <>
-      <nav className={`navbar ${isScrolled ? "navbar--scrolled" : ""}`}>
-        <div className="navbar__container">
-          {/* Left - Logo */}
-          <div className="navbar__logo">
-            <a href="/" className="navbar__logo-link">
-              <img
-                src={logo}
-                alt="Axis Marketing Logo"
-                className="navbar__logo-img"
-              />
-            </a>
-          </div>
+    <header className={`nav ${scrolled ? "nav--scrolled" : ""}`}>
+      <div className="nav__bar page">
+        <Link to="/" className="nav__logo" aria-label="Axis Marketing Solutions, home">
+          <img src={logo} alt="Axis Marketing Solutions" />
+        </Link>
 
-          {/* Desktop Navigation */}
-          <div className="navbar__right navbar__right--desktop">
-            <ul className="navbar__links">
-              <li className="navbar__item">
-                <button
-                  className="navbar__link"
-                  onClick={() => scrollToSection("services")}
-                >
-                  Services
-                </button>
-              </li>
-              <li className="navbar__item">
-                <button
-                  className="navbar__link"
-                  onClick={() => scrollToSection("process")}
-                >
-                  Process
-                </button>
-              </li><li className="navbar__item">
-                <button
-                  className="navbar__link"
-                  onClick={() => (window.location.href = "/works")}
-                >
-                  Works
-                </button>
-              </li>
-              <li className="navbar__item">
-                <button
-                  className="navbar__link"
-                  onClick={() => (window.location.href = "/case-studies")}
-                >
-                  Case Studies
-                </button>
-              </li>
-              <li className="navbar__item">
-                <button
-                  className="navbar__link"
-                  onClick={() => scrollToSection("about")}
-                >
-                  About
-                </button>
-              </li>
-              <li className="navbar__item">
-                <button
-                  className="navbar__link"
-                  onClick={() => scrollToSection("contact")}
-                >
-                  Contact
-                </button>
-              </li>
-            </ul>
-
-            <button className="navbar__cta" onClick={openModal}>
-              Book Free Audit
-            </button>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="navbar__mobile-toggle"
-            onClick={toggleMobileMenu}
-            aria-label="Toggle menu"
-          >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-      </nav>
-
-      {/* Mobile Menu Overlay */}
-      <div
-        className={`navbar__mobile-overlay ${
-          isMobileMenuOpen ? "navbar__mobile-overlay--open" : ""
-        }`}
-        onClick={() => setIsMobileMenuOpen(false)}
-      />
-
-      {/* Mobile Menu Panel */}
-      <div
-        className={`navbar__mobile-menu ${
-          isMobileMenuOpen ? "navbar__mobile-menu--open" : ""
-        }`}
-      >
-        <div className="navbar__mobile-header">
-          <span className="navbar__mobile-title">Menu</span>
-          <button
-            className="navbar__mobile-close"
-            onClick={() => setIsMobileMenuOpen(false)}
-            aria-label="Close menu"
-          >
-            <X size={24} />
-          </button>
-        </div>
-
-        <ul className="navbar__mobile-links">
-          <li className="navbar__mobile-item">
-            <button
-              className="navbar__mobile-link"
-              onClick={() => scrollToSection("services")}
+        <nav className="nav__links" aria-label="Primary">
+          {links.map((l) => (
+            <NavLink
+              key={l.to}
+              to={l.to}
+              className={() => `nav__link ${isCurrent(l.to) ? "is-current" : ""}`}
+              aria-current={isCurrent(l.to) ? "page" : undefined}
             >
-              Services
-            </button>
-          </li>
-          <li className="navbar__mobile-item">
-            <button
-              className="navbar__mobile-link"
-              onClick={() => scrollToSection("process")}
-            >
-              Process
-            </button>
-          </li>
-          <li className="navbar__mobile-item">
-            <button
-              className="navbar__mobile-link"
-              onClick={() => scrollToSection("about")}
-            >
-              About
-            </button>
-          </li>
-          <li className="navbar__mobile-item">
-            <button
-              className="navbar__mobile-link"
-              onClick={() => scrollToSection("contact")}
-            >
-              Contact
-            </button>
-          </li>
-        </ul>
+              {l.label}
+            </NavLink>
+          ))}
+        </nav>
 
-        <div className="navbar__mobile-footer">
-          <button
-            className="navbar__cta navbar__cta--mobile"
-            onClick={openModal}
-          >
-            Book Free Marketing Audit
-          </button>
-        </div>
+        <button className="btn btn--ink nav__cta" onClick={() => openAudit()}>
+          Book Free Audit
+        </button>
+
+        <button
+          className="nav__toggle"
+          aria-expanded={open}
+          aria-controls="nav-sheet"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((o) => !o)}
+        >
+          {open ? <X size={24} /> : <Menu size={24} />}
+        </button>
       </div>
 
-      <ContactModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        title="Book a Free Marketing Audit now"
-        description="Fill out the form below and we'll get back to you within 24 hours."
-      />
-    </>
+      <div id="nav-sheet" className={`nav__sheet ${open ? "is-open" : ""}`} hidden={!open}>
+        <nav aria-label="Mobile">
+          <ol className="nav__sheet-list">
+            {links.map((l, i) => (
+              <li key={l.to}>
+                <Link to={l.to} className="nav__sheet-link" onClick={() => setOpen(false)}>
+                  <span className="serial">{String(i + 1).padStart(2, "0")}</span>
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </nav>
+        <button
+          className="btn btn--ink nav__sheet-cta"
+          onClick={() => {
+            setOpen(false);
+            openAudit();
+          }}
+        >
+          Book Free Marketing Audit
+        </button>
+      </div>
+    </header>
   );
 };
 

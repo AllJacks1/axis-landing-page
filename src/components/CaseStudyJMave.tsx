@@ -12,17 +12,8 @@ import jmaveLogo from "../assets/jmave_logo.png";
 import jmaveHero from "../assets/jmave-hero.png";
 
 import "../styles/CaseStudyPage.css";
+import { useAudit } from "./auditContext";
 
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-  Cell,
-} from "recharts";
 
 /* ─── DATA ─────────────────────────────────────────────── */
 
@@ -235,6 +226,7 @@ This transformation created:
 /* ─── COMPONENT ────────────────────────────────────────── */
 
 const CaseStudyPageJmave: React.FC = () => {
+  const openAudit = useAudit();
   const [activeStep, setActiveStep] = useState<number | null>(null);
 
   const study = caseStudies["j-mave"];
@@ -373,7 +365,7 @@ const CaseStudyPageJmave: React.FC = () => {
         {/* EXECUTIVE SUMMARY */}
         <section className="case-section case-section--highlight">
           <div className="section-header">
-            <span className="section-label">Executive Summary</span>
+            <h2 className="section-title">Executive Summary</h2>
           </div>
           <div className="case-body">
             {renderBodyText(study.executiveSummary)}
@@ -384,7 +376,7 @@ const CaseStudyPageJmave: React.FC = () => {
         {study.clientRelationship && (
           <section className="case-section">
             <div className="section-header">
-              <span className="section-label">Client Relationship</span>
+              <h2 className="section-title">Client Relationship</h2>
             </div>
             <div className="case-body">
               {renderBodyText(study.clientRelationship)}
@@ -395,7 +387,6 @@ const CaseStudyPageJmave: React.FC = () => {
         {/* THE CHALLENGE */}
         <section className="case-section">
           <div className="section-header">
-            <span className="section-label">01 — The Challenge</span>
             <h2 className="section-title">The Challenge</h2>
           </div>
           <div className="case-body">
@@ -419,7 +410,6 @@ const CaseStudyPageJmave: React.FC = () => {
         {/* STRATEGIC INSIGHT */}
         <section className="case-section bg-light">
           <div className="section-header">
-            <span className="section-label">Strategic Insight</span>
             <h2 className="section-title">Strategic Insight</h2>
           </div>
           <div className="case-body">
@@ -486,7 +476,6 @@ const CaseStudyPageJmave: React.FC = () => {
         {/* STRATEGIC OBJECTIVES */}
         <section className="case-section">
           <div className="section-header">
-            <span className="section-label">02 — Strategic Objectives</span>
             <h2 className="section-title">Strategic Objectives</h2>
           </div>
           <div className="case-body">
@@ -517,7 +506,6 @@ const CaseStudyPageJmave: React.FC = () => {
         {/* STRATEGIC APPROACH */}
         <section className="case-section bg-light">
           <div className="section-header">
-            <span className="section-label">03 — The Strategy</span>
             <h2 className="section-title">The Strategy</h2>
           </div>
           <div className="approach-steps">
@@ -651,9 +639,6 @@ const CaseStudyPageJmave: React.FC = () => {
         {/* MARKETING INFRASTRUCTURE */}
         <section className="case-section">
           <div className="section-header">
-            <span className="section-label">
-              04 — Marketing Infrastructure Development
-            </span>
             <h2 className="section-title">
               Marketing Infrastructure Development
             </h2>
@@ -671,7 +656,6 @@ const CaseStudyPageJmave: React.FC = () => {
         {/* BUSINESS TRANSFORMATION */}
         <section className="case-section bg-light">
           <div className="section-header">
-            <span className="section-label">05 — Business Transformation</span>
             <h2 className="section-title">Business Transformation</h2>
           </div>
           <div className="transformation-grid">
@@ -696,9 +680,6 @@ const CaseStudyPageJmave: React.FC = () => {
         {/* OPERATIONAL IMPACT & KEY TAKEAWAYS */}
         <section className="case-section">
           <div className="section-header">
-            <span className="section-label">
-              06 — Operational Impact & Key Takeaways
-            </span>
             <h2 className="section-title">
               Operational Impact & Key Takeaways
             </h2>
@@ -709,7 +690,6 @@ const CaseStudyPageJmave: React.FC = () => {
         {/* PROJECT SNAPSHOT / RESULTS */}
         <section className="results-section">
           <div className="section-header section-header--center">
-            <span className="section-label">PROJECT SNAPSHOT</span>
             <h2 className="section-title">Results at a Glance</h2>
           </div>
           <div className="results-grid">
@@ -723,32 +703,6 @@ const CaseStudyPageJmave: React.FC = () => {
                 <div className="result-sub">{result.sub}</div>
               </div>
             ))}
-          </div>
-
-          <div className="results-chart-container">
-            <h3 className="chart-title">Strategic Impact</h3>
-            <ResponsiveContainer width="100%" height={340}>
-              <BarChart data={study.chartData} barCategoryGap="20%">
-                <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                <XAxis dataKey="name" tickLine={false} axisLine={false} />
-                <YAxis
-                  tickLine={false}
-                  axisLine={false}
-                  tickFormatter={(v) => `${v}%`}
-                />
-                <Tooltip />
-                <Bar dataKey="value" radius={[8, 8, 0, 0]}>
-                  {study.chartData.map((_, i) => (
-                    <Cell
-                      key={i}
-                      fill={
-                        i === 1 ? "#4b006e" : i === 3 ? "#7a1fb0" : "#c4b5fd"
-                      }
-                    />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
           </div>
         </section>
       </div>
@@ -783,7 +737,7 @@ const CaseStudyPageJmave: React.FC = () => {
         <div className="case-cta-content">
           <h2>Want similar results for your business?</h2>
           <p>Book a free 1-hour marketing strategy session with us.</p>
-          <button className="cta-primary">Book Your Free Audit Now</button>
+          <button className="cta-primary" onClick={() => openAudit()}>Book Your Free Audit Now</button>
         </div>
       </section>
     </>

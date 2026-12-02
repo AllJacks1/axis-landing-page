@@ -1,102 +1,38 @@
 import React from "react";
 import "../styles/DifferentiationSection.css";
 
-const differentiationCards = [
-  {
-    title: "Clarity Over Chaos",
-    description: "No random posting.",
-    icon: (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="32"
-        height="32"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <circle cx="12" cy="12" r="10" />
-        <line x1="12" y1="8" x2="12" y2="12" />
-        <line x1="12" y1="16" x2="12.01" y2="16" />
-      </svg>
-    ),
-  },
-  {
-    title: "Systems Over Guesswork",
-    description: "Structured marketing workflows.",
-    icon: (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="32"
-        height="32"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <rect x="3" y="3" width="7" height="7" />
-        <rect x="14" y="3" width="7" height="7" />
-        <rect x="14" y="14" width="7" height="7" />
-        <rect x="3" y="14" width="7" height="7" />
-      </svg>
-    ),
-  },
-  {
-    title: "Strategy + Creativity",
-    description: "Execution backed by strategy.",
-    icon: (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="32"
-        height="32"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M12 2L2 7l10 5 10-5-10-5z" />
-        <path d="M2 17l10 5 10-5" />
-        <path d="M2 12l10 5 10-5" />
-      </svg>
-    ),
-  },
+const principles = [
+  { over: "Chaos", title: "Clarity", description: "No random posting." },
+  { over: "Guesswork", title: "Systems", description: "Structured marketing workflows." },
+  { over: "", title: "Strategy + Creativity", description: "Execution backed by strategy." },
 ];
 
-const DifferentiationSection: React.FC = () => {
-  return (
-    <section className="differentiation-section">
-      <div className="differentiation-container">
-        {/* Tagline */}
-        <span className="differentiation-tagline">
-          Why choose Axis instead of other agencies?
-        </span>
+const DifferentiationSection: React.FC = () => (
+  <section className="diff section" aria-labelledby="diff-title">
+    <div className="page">
+      <h2 id="diff-title" className="diff__title">
+        Why Brands Choose <span className="ink-accent">Axis</span>
+      </h2>
+      <p className="diff__sub">Why choose Axis instead of other agencies?</p>
 
-        {/* Headline */}
-        <h2 className="differentiation-headline">
-          Why Brands Choose <span className="text-accent">Axis</span>
-        </h2>
-
-        {/* Cards Grid */}
-        <div className="differentiation-grid">
-          {differentiationCards.map((card, index) => (
-            <div key={index} className="differentiation-card">
-              <div className="differentiation-card-icon">{card.icon}</div>
-              <h3 className="differentiation-card-title">{card.title}</h3>
-              <p className="differentiation-card-description">
-                {card.description}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+      <ul className="diff__table">
+        {principles.map((p) => (
+          <li key={p.title} className="diff__col">
+            <h3 className="diff__head">
+              {p.title}
+              {p.over && (
+                <>
+                  {" "}
+                  <span className="diff__over">over {p.over}</span>
+                </>
+              )}
+            </h3>
+            <p>{p.description}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+);
 
 export default DifferentiationSection;

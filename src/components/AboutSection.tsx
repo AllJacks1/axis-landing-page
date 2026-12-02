@@ -1,70 +1,46 @@
 import React from "react";
+import { GuillocheRosette } from "./Guilloche";
 import "../styles/AboutSection.css";
 
 const beliefs = ["Clearer", "Stronger", "More visible", "More profitable"];
 
-const AboutSection: React.FC = () => {
-  return (
-    <section id="about" className="about-section">
-      <div className="about-container">
-        {/* Left: Visual Element */}
-        <div className="about-visual">
-          <div className="about-visual-card">
-            <div className="about-accent-bar"></div>
-            <div className="about-quote-mark">"</div>
-            <p className="about-quote">Every brand has potential.</p>
-            <div className="about-signature">
-              <span className="about-signature-line"></span>
-              <span className="about-signature-text">Our Core Belief</span>
-            </div>
-          </div>
-          <div className="about-glow"></div>
-          <div className="about-accent-circle"></div>
-        </div>
+const AboutSection: React.FC = () => (
+  <section id="about" className="about section" aria-labelledby="about-title">
+    <div className="about__grid page">
+      <figure className="about__seal">
+        <GuillocheRosette className="about__rosette" size={520} rings={28} lobes={16} />
+        <blockquote className="about__quote">Every brand has potential.</blockquote>
+        <figcaption className="legend">Our core belief</figcaption>
+      </figure>
 
-        {/* Right: Content */}
-        <div className="about-content">
-          <span className="about-tagline">Who We Are</span>
-          <h2 className="about-headline">
-            About <span className="text-accent">Axis Marketing Solutions</span>
-          </h2>
+      <div className="about__body">
+        <h2 id="about-title" className="about__title">
+          About <span className="ink-accent">Axis Marketing Solutions</span>
+        </h2>
 
-          <div className="about-body">
-            <p className="about-lead">
-              Axis was built on a simple belief:{" "}
-              <strong>Every brand has potential.</strong>
-            </p>
+        <p className="about__lead">
+          Axis was built on a simple belief: <strong>Every brand has potential.</strong>
+        </p>
+        <p>
+          Our mission is to unlock that potential through strategic marketing,
+          creative design, and powerful storytelling.
+        </p>
+        <p className="about__noise">We're not here to create noise.</p>
+        <p>We're here to help businesses become:</p>
 
-            <p className="about-text">
-              Our mission is to unlock that potential through strategic
-              marketing, creative design, and powerful storytelling.
-            </p>
+        <ul className="about__beliefs">
+          {beliefs.map((b) => (
+            <li key={b}>{b}</li>
+          ))}
+        </ul>
 
-            <p className="about-text about-highlight">
-              We're not here to create noise.
-            </p>
-
-            <p className="about-text">We're here to help businesses become:</p>
-
-            <ul className="about-beliefs">
-              {beliefs.map((belief, index) => (
-                <li key={index} className="about-belief-item">
-                  <span className="about-belief-check">✔</span>
-                  <span className="about-belief-text">{belief}</span>
-                </li>
-              ))}
-            </ul>
-
-            <p className="about-closing">
-              Because when <span className="text-accent">strategy</span> meets{" "}
-              <span className="text-accent">creativity</span>, marketing becomes{" "}
-              <strong>unstoppable</strong>.
-            </p>
-          </div>
-        </div>
+        <p className="about__closing">
+          Because when <em>strategy</em> meets <em>creativity</em>, marketing
+          becomes <strong>unstoppable</strong>.
+        </p>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default AboutSection;

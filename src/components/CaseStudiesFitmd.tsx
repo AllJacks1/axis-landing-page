@@ -11,17 +11,8 @@ import {
 import fitmdLogo from "../assets/fitmd_logo.jpg";
 
 import "../styles/CaseStudyPage.css";
+import { useAudit } from "./auditContext";
 
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-  Cell,
-} from "recharts";
 
 /* ─── DATA ─────────────────────────────────────────────── */
 
@@ -194,6 +185,7 @@ This pre-launch preparation ensures FitMD enters the market with professional cl
 /* ─── COMPONENT ────────────────────────────────────────── */
 
 const CaseStudyPageFitmd: React.FC = () => {
+  const openAudit = useAudit();
   const [activeStep, setActiveStep] = useState<number | null>(null);
 
   const study = caseStudies["fitmd"];
@@ -256,7 +248,7 @@ const CaseStudyPageFitmd: React.FC = () => {
         {/* EXECUTIVE SUMMARY */}
         <section className="case-section case-section--highlight">
           <div className="section-header">
-            <span className="section-label">Executive Summary</span>
+            <h2 className="section-title">Executive Summary</h2>
           </div>
           <div className="case-body">
             {renderBodyText(study.executiveSummary)}
@@ -266,7 +258,6 @@ const CaseStudyPageFitmd: React.FC = () => {
         {/* THE CHALLENGE */}
         <section className="case-section">
           <div className="section-header">
-            <span className="section-label">01 — The Challenge</span>
             <h2 className="section-title">The Challenge</h2>
           </div>
           <div className="case-body">
@@ -290,7 +281,6 @@ const CaseStudyPageFitmd: React.FC = () => {
         {/* STRATEGIC OBJECTIVES */}
         <section className="case-section bg-light">
           <div className="section-header">
-            <span className="section-label">02 — Strategic Objectives</span>
             <h2 className="section-title">Strategic Objectives</h2>
           </div>
           <div className="case-body">
@@ -320,7 +310,6 @@ const CaseStudyPageFitmd: React.FC = () => {
         {/* STRATEGIC APPROACH */}
         <section className="case-section">
           <div className="section-header">
-            <span className="section-label">03 — Strategic Approach</span>
             <h2 className="section-title">Strategic Approach</h2>
           </div>
           <div className="approach-steps">
@@ -387,7 +376,6 @@ const CaseStudyPageFitmd: React.FC = () => {
         {/* MARKETING INFRASTRUCTURE */}
         <section className="case-section bg-light">
           <div className="section-header">
-            <span className="section-label">04 — Marketing Infrastructure</span>
             <h2 className="section-title">Marketing Infrastructure</h2>
           </div>
           <div className="services-grid">
@@ -403,9 +391,6 @@ const CaseStudyPageFitmd: React.FC = () => {
         {/* BUSINESS TRANSFORMATION */}
         <section className="case-section">
           <div className="section-header">
-            <span className="section-label">
-              05 — Pre-Launch Transformation
-            </span>
             <h2 className="section-title">Pre-Launch Transformation</h2>
           </div>
           <div className="transformation-grid">
@@ -430,7 +415,6 @@ const CaseStudyPageFitmd: React.FC = () => {
         {/* PROJECT SNAPSHOT */}
         <section className="results-section">
           <div className="section-header section-header--center">
-            <span className="section-label">PROJECT SNAPSHOT</span>
             <h2 className="section-title">Pre-Launch Results</h2>
           </div>
           <div className="results-grid">
@@ -444,27 +428,6 @@ const CaseStudyPageFitmd: React.FC = () => {
                 <div className="result-sub">{result.sub}</div>
               </div>
             ))}
-          </div>
-
-          <div className="results-chart-container">
-            <h3 className="chart-title">Strategic Foundation Strength</h3>
-            <ResponsiveContainer width="100%" height={340}>
-              <BarChart data={study.chartData}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                <XAxis dataKey="name" tickLine={false} axisLine={false} />
-                <YAxis
-                  tickLine={false}
-                  axisLine={false}
-                  tickFormatter={(v) => `${v}%`}
-                />
-                <Tooltip />
-                <Bar dataKey="value" radius={[8, 8, 0, 0]}>
-                  {study.chartData.map((_, i) => (
-                    <Cell key={i} fill={i === 0 ? "#4b006e" : "#7a1fb0"} />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
           </div>
         </section>
       </div>
@@ -500,7 +463,7 @@ const CaseStudyPageFitmd: React.FC = () => {
           <p>
             Let’s build a strong strategic foundation before you go to market.
           </p>
-          <button className="cta-primary">
+          <button className="cta-primary" onClick={() => openAudit()}>
             Book Your Free Strategy Session
           </button>
         </div>
